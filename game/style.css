@@ -1,0 +1,39 @@
+/* Second Look — gilt atlas frame around a 1280x720 canvas stage. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(1200px 700px at 50% 30%, #2c1e52 0%, #140e2a 70%);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+#stage {
+  width: min(1280px, 100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .55), 0 0 0 1px rgba(242, 193, 78, .35);
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
